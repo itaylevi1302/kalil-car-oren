@@ -35,8 +35,8 @@
   .skip:focus{inset-inline-start:6px;top:6px;background:#fff;padding:6px 10px;z-index:99}
 
   /* hero video */
-  .hero{position:relative;height:min(56.25vw,440px);background:#000}
-  .hero iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero{position:relative;height:min(56.25vw,440px);background:#000;overflow:hidden}
+  .hero iframe{position:absolute;top:50%;left:50%;width:100%;height:56.25vw;min-width:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
   .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:40px;background:linear-gradient(transparent,#fff);pointer-events:none}
 
   /* identity */
@@ -321,7 +321,7 @@
 
   if(location.protocol==='https:'||location.protocol==='http:'){
     const f=document.createElement('iframe');
-    f.src='https://www.youtube.com/embed/A8BD4C7lKRI?autoplay=1&mute=1&loop=1&playlist=A8BD4C7lKRI&controls=0&rel=0&playsinline=1';
+    f.src='https://www.youtube.com/embed/A8BD4C7lKRI?autoplay=1&mute=1&loop=1&playlist=A8BD4C7lKRI&controls=0&rel=0&playsinline=1&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0';
     f.title='רכב קליל';f.allow='encrypted-media; autoplay';f.referrerPolicy='strict-origin-when-cross-origin';
     document.getElementById('heroFallback').replaceWith(f);
   }
